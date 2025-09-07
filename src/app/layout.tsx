@@ -1,61 +1,63 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import { Toaster } from "@/components/ui/toaster";
-import { ThemeProvider } from "@/components/theme-provider";
-import { AuthProvider } from "@/lib/auth-context";
+import type { Metadata } from "next"
+import { Inter } from "next/font/google"
+import "./globals.css"
+import { Toaster } from "@/components/ui/toaster"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "HRMS - Human Resource Management System",
-  description: "Modern HRMS with workspace-based architecture, role-based dashboards, and comprehensive employee management.",
-  keywords: ["HRMS", "Human Resources", "Employee Management", "Next.js", "TypeScript", "Tailwind CSS"],
-  authors: [{ name: "HRMS Team" }],
+  title: "Z.ai HRMS - Human Resource Management System",
+  description: "Comprehensive HR management solution for modern organizations",
+  keywords: ["HRMS", "Human Resources", "Employee Management", "Workforce Management"],
+  authors: [{ name: "Z.ai Team" }],
+  creator: "Z.ai",
+  publisher: "Z.ai",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"),
   openGraph: {
-    title: "HRMS - Human Resource Management System",
-    description: "Modern HR management with workspace-based architecture",
-    url: "https://hrms.example.com",
-    siteName: "HRMS",
     type: "website",
+    locale: "en_US",
+    url: "https://zai-hrms.com",
+    title: "Z.ai HRMS - Human Resource Management System",
+    description: "Comprehensive HR management solution for modern organizations",
+    siteName: "Z.ai HRMS",
   },
   twitter: {
     card: "summary_large_image",
-    title: "HRMS - Human Resource Management System",
-    description: "Modern HR management with workspace-based architecture",
+    title: "Z.ai HRMS - Human Resource Management System",
+    description: "Comprehensive HR management solution for modern organizations",
+    creator: "@zaihrms",
   },
-};
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+}
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: {
+  children: React.ReactNode
+}) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <AuthProvider>
-            {children}
-            <Toaster />
-          </AuthProvider>
-        </ThemeProvider>
+    <html lang="en">
+      <body className={inter.className}>
+        <div className="min-h-screen bg-background">
+          {children}
+        </div>
+        <Toaster />
       </body>
     </html>
-  );
+  )
 }

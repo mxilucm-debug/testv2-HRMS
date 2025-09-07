@@ -1,4 +1,5 @@
 const { PrismaClient } = require('@prisma/client')
+const bcrypt = require('bcryptjs')
 
 const prisma = new PrismaClient()
 
@@ -147,10 +148,11 @@ async function seedDemoUsers() {
 
       if (!existingUser) {
         // Create user
+        const hashedPassword = await bcrypt.hash(user.password, 12)
         const newUser = await prisma.user.create({
           data: {
             email: user.email,
-            password: user.password, // In production, hash this password
+            password: hashedPassword,
             name: user.name,
             role: user.role,
             workspaceId: workspace.id,
